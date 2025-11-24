@@ -1,0 +1,62 @@
+<!-- login.component.html -->
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+  <div class="absolute top-4 w-full max-w-md px-4">
+     @if(showSuccessAlert()){
+    <z-alert [zTitle]="title" [zDescription]="description" zType="success" zAppearance="soft" />
+  }
+  @if(showErrorAlert()){
+    <z-alert [zTitle]="errorTitle" [zDescription]="errorDescription" zType="error" zAppearance="soft" />
+  }
+  </div>
+  <form
+    [formGroup]="loginForm"
+    (ngSubmit)="onSubmit()"
+    class="bg-white shadow-md rounded-2xl p-8 w-full max-w-md space-y-6"
+  >
+    <h2 class="text-2xl font-bold text-center text-gray-800">Login</h2>
+
+    <!-- Email -->
+    <div>
+      <label for="email" class="block text-gray-700 font-medium mb-1">User Name</label>
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        placeholder="Enter your username"
+        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      />
+      <p *ngIf="username?.touched && username?.invalid" class="text-sm text-red-500 mt-1">
+        <span *ngIf="username?.errors?.['required']">Email is required.</span>
+        <span *ngIf="username?.errors?.['email']">Enter a valid email.</span>
+      </p>
+    </div>
+
+    <!-- Password -->
+    <div>
+      <label for="password" class="block text-gray-700 font-medium mb-1">Password</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      />
+      <p *ngIf="password?.touched && password?.invalid" class="text-sm text-red-500 mt-1">
+        <span *ngIf="password?.errors?.['required']">Password is required.</span>
+        <span *ngIf="password?.errors?.['minlength']">Minimum 6 characters.</span>
+      </p>
+    </div>
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      [disabled]="loginForm.invalid"
+      class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition disabled:bg-gray-400"
+    >
+      Login
+    </button>
+    <p class="text-[16px] text-center">don't have account ? <span class="text-[14px] text-blue-500"><a routerLink="/register">create one .</a></span> </p>
+  </form>
+ 
+</div>
+

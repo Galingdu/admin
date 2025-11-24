@@ -1,0 +1,87 @@
+<!-- <div class="w-[600px] mx-auto mt-10">
+    <div class="flex flex-col gap-4 p-4  text-gray-700">
+  <ng-container *ngFor="let level of dropdownLevels; let i = index">
+    <label class="font-medium">{{ 'Level ' + (i + 1) }}</label>
+    <select
+      class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+      [ngModel]="selectedCategories[i]"
+      (ngModelChange)="selectCategory(i, $event)"
+    >
+      <option value="" disabled selected class="text-gray-400">Select...</option>
+      <option *ngFor="let item of level" [value]="item.name">
+        {{ item.name }}
+      </option>
+    </select>
+  </ng-container>
+</div>
+
+
+<div class="mt-4 text-gray-700 font-medium">
+  Selected Path: {{ selectedCategories.join(' > ') }}
+</div>
+
+</div> -->
+
+@if(loading()){
+  <div>Loading...</div>
+}
+@if(error()){
+  <div>Error loading data.</div>
+  <p>{{error()}}</p>
+}
+@if(!loading() && !error()){
+  <a href="https://t.me/chenglyheng_TECH" target="_blank" class="text-sm text-blue-800 px-5">wanna be admin contact here</a>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+  <div
+  (click)="viewProduct(product._id)"
+    *ngFor="let product of DocsData()"
+    class="bg-white shadow-lg rounded-lg p-4 border border-gray-200 hover:shadow-xl transition duration-300 "
+  >
+    <h2 class="text-xl font-bold text-gray-800 mb-2">{{ product.productName }}</h2>
+
+    <p class="text-sm text-gray-600 mb-1">💰 Price: <span class="font-medium">${{ product.price }}</span></p>
+    <p class="text-sm text-gray-600 mb-1">📦 Quantity: <span class="font-medium">{{ product.qty }}</span></p>
+    <p class="text-sm text-gray-600 mb-1">🧮 Amount: <span class="font-medium">${{ product.amount || (product.price * product.qty) }}</span></p>
+
+    <p class="text-sm text-gray-600 mb-2">📝 {{ product.discription || 'No description provided.' }}</p>
+
+    <div class="flex items-center justify-between mt-4">
+      <span
+        class="px-2 py-1 text-xs font-semibold rounded-full"
+        [ngClass]="product.inStock ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
+      >
+        {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+      </span>
+
+      <span class="text-xs text-gray-500">{{ product.created_date | date: 'mediumDate' }}</span>
+    </div>
+  </div>
+</div>
+}
+
+<div *ngIf="popUp()" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-lg shadow-lg p-6 w-11/12 max-w-md relative">
+    <button
+      class="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
+      (click)="popUp.set(false)"
+    >
+      <i class="ri-close-line text-2xl"></i>
+    </button>
+
+    <h2 class="text-2xl font-bold mb-4">Product Details</h2>
+
+    <ng-container *ngIf="productDetails() as product" >
+      <p class="mb-2 cursor-pointer" (click)="handleViewClick(product._id)"><strong>Id:</strong> {{ product._id }}</p>
+      <p class="mb-2"><strong>Name:</strong> {{ product.productName }}</p>
+      <p class="mb-2"><strong>Price:</strong> ${{ product.price }}</p>
+      <p class="mb-2"><strong>Quantity:</strong> {{ product.qty }}</p>
+      <p class="mb-2"><strong>Amount:</strong> ${{ product.amount || (product.price * product.qty) }}</p>
+      <p class="mb-2"><strong>Description:</strong> {{ product.discription || 'No description provided.' }}</p>
+      <p class="mb-2"><strong>Status:</strong> {{ product.inStock ? 'In Stock' : 'Out of Stock' }}</p>
+      <p class="mb-2"><strong>Created Date:</strong> {{ product.created_date | date: 'mediumDate' }}</p>
+    </ng-container>
+
+    <div *ngIf="loading()" class="text-center text-sm text-gray-500 mt-4">Loading...</div>
+    <div *ngIf="error()" class="text-center text-red-500 mt-4">{{ error() }}</div>
+  </div>
+</div> 
